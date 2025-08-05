@@ -9,10 +9,10 @@ class EmptyListException(Exception):
 class Node:
     def __init__(self,
                  value: int,
-                 _next: Node | None = None
+                 # _next: Node | None = None
                  ) -> None:
         self.value = value
-        self.next_node: Node = _next
+        self.next_node: Node | None = None
 
     def __str__(self) -> str:
         return str(self.value)
@@ -38,7 +38,7 @@ class LinkedList:
         return self
 
     def __next__(self):
-        if not self._current_node:
+        if self._current_node is None:
             raise StopIteration
         value = self._current_node.value
         self._current_node = self._current_node.next_node
@@ -46,20 +46,25 @@ class LinkedList:
 
     def push(self, value: int) -> None:
         """Inserts a new node as the head"""
-        if self.root is None:
-            self.root = Node(value)
-        else:
-            new_node = Node(value, self.root)
-            self.root = new_node
+        new_node = Node(value)
+        new_node.next_node = self.root
+        self.root = new_node
+
     def pop(self) -> int:
         """Removes the current head and returns its value"""
-        pass
-
+        value = self.root.value
+        self.root = self.root.next_node
+        return value
     def reversed(self) -> list[int, ...]:
         """Returns a list of list in the order they were added"""
-        pass
+        values = []
+        current = self.root
+        while current is not None:
+            values.append(current.value)
+            current = current.next_node
+        return values
 
-    def __repr__(self):
+def __repr__(self):
         class_name = self.__class__.__name__
 
         return f"{class_name}({self.root!r})"
